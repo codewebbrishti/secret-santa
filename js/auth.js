@@ -27,6 +27,25 @@ function showMessage(message, isError = false) {
 }
 
 // ==========================================
+// CHECK EXISTING SESSION ON LOGIN PAGE
+// ==========================================
+
+const loginForm = document.getElementById("login-form");
+
+if (loginForm) {
+    try {
+        await getCurrentUser();
+
+        console.log("Existing session detected. Redirecting to dashboard.");
+
+        window.location.replace("dashboard.html");
+
+    } catch (error) {
+        console.log("No active session. Login is available.");
+    }
+}
+
+// ==========================================
 // LOGOUT
 // ==========================================
 
@@ -39,7 +58,9 @@ if (logoutButton) {
 
         try {
             await signOut();
+
             window.location.replace("login.html");
+
         } catch (error) {
             console.error("Logout error:", error);
 
@@ -83,12 +104,14 @@ if (registerForm) {
                 showMessage(
                     "Registration successful! Check your email for the verification code."
                 );
+
             } else {
                 showMessage("Registration completed. You can now log in.");
             }
 
         } catch (error) {
             console.error("Registration error:", error);
+
             showMessage(error.message || "Registration failed.", true);
         }
     });
@@ -119,6 +142,7 @@ if (verifyButton) {
 
         } catch (error) {
             console.error("Verification error:", error);
+
             showMessage(error.message || "Verification failed.", true);
         }
     });
@@ -127,8 +151,6 @@ if (verifyButton) {
 // ==========================================
 // LOGIN
 // ==========================================
-
-const loginForm = document.getElementById("login-form");
 
 if (loginForm) {
     loginForm.addEventListener("submit", async (event) => {
@@ -147,7 +169,7 @@ if (loginForm) {
                 showMessage("Login successful!");
 
                 setTimeout(() => {
-                    window.location.href = "dashboard.html";
+                    window.location.replace("dashboard.html");
                 }, 700);
 
             } else {
@@ -160,26 +182,18 @@ if (loginForm) {
 
         } catch (error) {
             console.error("Login error:", error);
-            showMessage(error.message || "Login failed.", true);
+
+            // Handle an already authenticated user gracefully.
+            try {
+                await getCurrentUser();
+
+                window.location.replace("dashboard.html");
+
+            } catch {
+                showMessage(error.message || "Login failed.", true);
+            }
         }
     });
-}
-
-// ==========================================
-// PROTECT DASHBOARD
-// ==========================================
-
-const dashboardPage = document.getElementById("dashboard-page");
-
-if (dashboardPage) {
-    try {
-        const user = await getCurrentUser();
-        console.log("Logged in user:", user);
-
-    } catch (error) {
-        console.error("Authentication check failed:", error);
-        window.location.replace("login.html");
-    }
 }
 
 // ==========================================
@@ -192,11 +206,13 @@ const protectedPage = document.querySelector(
 
 if (protectedPage) {
     try {
-        await getCurrentUser();
-        console.log("Authentication verified.");
+        const user = await getCurrentUser();
+
+        console.log("Authentication verified:", user);
 
     } catch (error) {
         console.error("Authentication required:", error);
+
         window.location.replace("login.html");
     }
 }
