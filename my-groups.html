@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Groups | Secret Santa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #0c2925;
+            --cream: #f8f2e8;
+            --gold: #d6b875;
+            --muted: #a9b9ad;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at 50% 0%, #194238 0%, transparent 55%),
+                var(--green);
+            color: var(--cream);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .navbar {
+            height: 82px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.09);
+        }
+
+        .logo {
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            text-decoration: none;
+        }
+
+        .back-link {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 84%;
+            margin: 75px auto;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        #groupList {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .group-item {
+            background: var(--cream);
+            color: var(--green);
+            border-radius: 9px;
+            padding: 28px;
+        }
+
+        .group-item h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin-bottom: 20px;
+        }
+
+        .group-item p {
+            color: #656b62;
+            font-size: 13px;
+            margin: 11px 0;
+        }
+
+        .status {
+            display: inline-block;
+            background: #e9dfc9;
+            color: #725b2e;
+            border-radius: 20px;
+            padding: 6px 12px;
+            font-size: 11px;
+            margin-top: 8px;
+        }
+
+        .empty-state {
+            color: var(--muted);
+            line-height: 2;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state a {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--gold);
+        }
+
+        #page-message {
+            color: var(--gold);
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 650px) {
+            #groupList {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 88%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="dashboard.html" class="logo">Secret Santa</a>
+        <a href="dashboard.html" class="back-link">← Back to Dashboard</a>
+    </nav>
+
+    <main class="container" id="my-groups-page">
+
+        <p class="eyebrow">YOUR CHRISTMAS CIRCLE</p>
+
+        <h1>My Groups.</h1>
+
+        <p class="subtitle">
+            Every exchange, every friend, every little Christmas surprise.
+        </p>
+
+        <p id="page-message">Loading your groups...</p>
+
+        <section id="groupList"></section>
+
+    </main>
+
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/app.js"></script>
+
+    <script>
+        async function loadMyGroups() {
+            const groupList = document.getElementById("groupList");
+            const message = document.getElementById("page-message");
+
+            try {
+                const result = await window.SecretSantaAPI.apiRequest("/groups/mine");
+
+                const groups = result.groups || [];
+
+                message.textContent = `${groups.length} exchange${groups.length === 1 ? "" : "s"} found.`;
+
+                if (groups.length === 0) {
+                    groupList.innerHTML = `
+                        <div class="empty-state">
+                            <h2>No groups yet 🎁</h2>
+                            <p>You haven't joined any Christmas exchanges.</p>
+                            <a href="create-group.html">Create your first group →</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                groupList.innerHTML = groups.map(group => `
+                    <article class="group-item">
+                        <h2>${window.SecretSantaAPI.escapeHTML(group.groupName)}</h2>
+                        <p>Budget: ${window.SecretSantaAPI.escapeHTML(group.currency)} ${window.SecretSantaAPI.escapeHTML(group.budget)}</p>
+                        <p>Exchange date: ${window.SecretSantaAPI.escapeHTML(group.exchangeDate)}</p>
+                        <p>Your role: ${window.SecretSantaAPI.escapeHTML(group.role)}</p>
+                        <span class="status">${window.SecretSantaAPI.escapeHTML(group.status)}</span>
+                    </article>
+                `).join("");
+
+            } catch (error) {
+                console.error("My Groups error:", error);
+                message.textContent = error.message || "Unable to load your groups.";
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            loadMyGroups();
+        });
+    </script>
+
+</body>
+</html>

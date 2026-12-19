@@ -1,0 +1,932 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Secret Santa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #0c2925;
+            --green-light: #153b33;
+            --green-card: #19463b;
+            --cream: #f8f2e8;
+            --gold: #d6b875;
+            --muted: #a9b9ad;
+            --red: #a65d55;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at 50% 0%, #194238 0%, transparent 55%),
+                var(--green);
+
+            color: var(--cream);
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 82px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            border-bottom: 1px solid rgba(255,255,255,0.09);
+            background: rgba(8, 34, 30, 0.45);
+        }
+
+        .logo {
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--cream);
+            font-size: 15px;
+            font-weight: 400;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-caption {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        #logout-button {
+            background: transparent;
+            color: var(--cream);
+            border: 1px solid rgba(214,184,117,0.65);
+            padding: 11px 23px;
+            border-radius: 5px;
+
+            font-family: inherit;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        #logout-button:hover {
+            background: var(--gold);
+            color: var(--green);
+        }
+
+        /* MAIN */
+
+        .dashboard {
+            max-width: 1180px;
+            width: 84%;
+            margin: 0 auto;
+            padding: 75px 0 55px;
+        }
+
+        /* HERO */
+
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 35px;
+            margin-bottom: 65px;
+        }
+
+        .hero-content {
+            max-width: 690px;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 28px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 5vw, 59px);
+            line-height: 1.16;
+            font-weight: 500;
+            letter-spacing: -1.5px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 em {
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        .hero-description {
+            max-width: 510px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .hero-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+
+            margin-top: 30px;
+            padding: 15px 25px;
+
+            background: var(--gold);
+            color: var(--green);
+
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 700;
+
+            transition: 0.3s ease;
+        }
+
+        .hero-action:hover {
+            background: #ead39d;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+        }
+
+        .hero-action span {
+            font-size: 19px;
+        }
+
+        /* HERO DECORATION */
+
+        /* HERO DECORATION - SANTA */
+
+        .hero-decoration {
+            flex-shrink: 0;
+            width: 340px;
+            min-height: 390px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            border: none;
+            border-radius: 0;
+            background: transparent;
+        }
+
+        .santa-dashboard {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dashboard-santa {
+            display: block;
+            width: 100%;
+            max-width: 340px;
+            height: auto;
+            object-fit: contain;
+
+            filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.2));
+        }
+
+        .hero-decoration-inner {
+            width: 165px;
+            height: 165px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            border: 1px dashed rgba(214,184,117,0.4);
+            border-radius: 50%;
+        }
+
+        .tree-icon {
+            font-size: 62px;
+            line-height: 1.2;
+        }
+
+        .tree-caption {
+            color: var(--gold);
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        /* SECTION HEADING */
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 500;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* DASHBOARD CARDS */
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .dashboard-card {
+            position: relative;
+            overflow: hidden;
+
+            min-height: 205px;
+            padding: 28px 30px;
+
+            background: var(--cream);
+            color: var(--green);
+
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 9px;
+
+            transition: 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 35px rgba(0,0,0,0.2);
+            border-color: var(--gold);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 19px;
+        }
+
+        .card-icon {
+            width: 43px;
+            height: 43px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #eae2d2;
+            border-radius: 7px;
+            font-size: 21px;
+        }
+
+        .card-number {
+            color: #a8a294;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .dashboard-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .dashboard-card p {
+            color: #73766d;
+            font-size: 13px;
+            line-height: 1.7;
+            max-width: 370px;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+
+            margin-top: 18px;
+
+            color: #876a35;
+            font-size: 13px;
+            font-weight: 700;
+
+            transition: 0.2s ease;
+        }
+
+        .card-link:hover {
+            color: var(--red);
+            gap: 14px;
+        }
+
+        /* GROUP LIST */
+
+        #groupList {
+            margin-top: 12px;
+        }
+
+        .group-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+
+            padding: 12px 14px;
+            margin-bottom: 8px;
+
+            border-radius: 6px;
+            background: #eee7d9;
+            color: var(--green);
+
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .group-item:hover {
+            background: #e5d9c1;
+            transform: translateX(3px);
+        }
+
+        .group-name {
+            overflow-wrap: anywhere;
+        }
+
+        .group-arrow {
+            color: #876a35;
+        }
+
+        .empty-state,
+        .loading-state,
+        .error-message {
+            color: #73766d;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .empty-state {
+            padding: 12px 0;
+        }
+
+        .empty-icon {
+            display: block;
+            font-size: 25px;
+            margin-bottom: 6px;
+        }
+
+        /* JOIN EXCHANGE */
+
+        .join-exchange-section {
+            margin-top: 35px;
+            padding: 38px 28px;
+
+            border: 1px solid rgba(214, 184, 117, 0.35);
+            border-radius: 9px;
+
+            background: linear-gradient(
+                120deg,
+                rgba(214, 184, 117, 0.10),
+                rgba(255, 255, 255, 0.025)
+            );
+        }
+
+        .join-exchange-content {
+            max-width: 560px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .join-exchange-icon {
+            display: block;
+            font-size: 36px;
+            margin-bottom: 14px;
+        }
+
+        .join-exchange-content h2 {
+            color: var(--cream);
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .join-exchange-content > p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        #joinGroupForm {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        #inviteCode {
+            flex: 1;
+            min-width: 0;
+            padding: 15px 16px;
+
+            border: 1px solid rgba(214, 184, 117, 0.5);
+            border-radius: 5px;
+
+            background: rgba(8, 34, 30, 0.7);
+            color: var(--cream);
+
+            font-family: inherit;
+            font-size: 14px;
+            letter-spacing: 1px;
+            outline: none;
+        }
+
+        #inviteCode::placeholder {
+            color: #84998d;
+            letter-spacing: 0;
+        }
+
+        #inviteCode:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(214,184,117,0.12);
+        }
+
+        #joinGroupForm button {
+            padding: 15px 23px;
+
+            border: none;
+            border-radius: 5px;
+
+            background: var(--gold);
+            color: var(--green);
+
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        #joinGroupForm button:hover {
+            background: #ead39d;
+            transform: translateY(-2px);
+        }
+
+        #joinGroupForm button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #joinGroupMessage {
+            margin-top: 15px;
+            color: var(--gold);
+            font-size: 13px;
+        }
+
+        /* BOTTOM MESSAGE */
+
+        .bottom-note {
+            margin-top: 48px;
+            padding: 22px 25px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+
+            border: 1px solid rgba(214,184,117,0.2);
+            border-radius: 7px;
+
+            background: rgba(255,255,255,0.035);
+        }
+
+        .bottom-note p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .bottom-note strong {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .bottom-sparkle {
+            color: var(--gold);
+            font-size: 22px;
+        }
+
+        #auth-message {
+            margin-top: 15px;
+            color: var(--gold);
+            font-size: 13px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 25px 15px;
+            text-align: center;
+
+            border-top: 1px solid rgba(255,255,255,0.07);
+
+            color: #84998d;
+            font-size: 12px;
+            letter-spacing: 0.3px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .dashboard {
+                width: 88%;
+                padding-top: 55px;
+            }
+
+            .hero-decoration {
+                width: 260px;
+                min-height: auto;
+            }
+
+            .hero-decoration-inner {
+                width: 125px;
+                height: 125px;
+            }
+            .dashboard-santa {
+                max-width: 260px;
+            }
+            .tree-icon {
+                font-size: 45px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                height: 72px;
+                padding: 0 6%;
+            }
+
+            .logo {
+                font-size: 19px;
+            }
+
+            .nav-caption {
+                display: none;
+            }
+
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                margin-bottom: 45px;
+            }
+
+            .hero-decoration {
+                display: flex;
+                width: 100%;
+                min-height: auto;
+                justify-content: center;
+                margin-top: 10px;
+            }
+            .dashboard-santa {
+                max-width: 230px;
+            }
+            .hero h1 {
+                font-size: 39px;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-card {
+                min-height: 190px;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .bottom-note {
+                align-items: flex-start;
+            }
+
+            .join-exchange-section {
+                padding: 30px 20px;
+            }
+
+            #joinGroupForm {
+                flex-direction: column;
+            }
+
+            #joinGroupForm button {
+                width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            Secret Santa ~ The joy of gifting
+        </a>
+
+        <div class="nav-right">
+            <span class="nav-caption"></span>
+
+            <button id="logout-button" type="button">
+                Log Out ↗
+            </button>
+        </div>
+
+    </nav>
+
+
+    <!-- PROTECTED DASHBOARD -->
+    <main id="dashboard-page" class="dashboard">
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    YOUR LITTLE CHRISTMAS CORNER
+                </div>
+
+                <h1>
+                    Welcome to your<br>
+                    <em>season of giving.</em>
+                </h1>
+
+                <p class="hero-description">
+                    Bring your favourite people together, exchange
+                    thoughtful gifts and create a Christmas tradition
+                    worth remembering.
+                </p>
+
+                <a href="create-group.html" class="hero-action">
+                    Create a new group
+                    <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="hero-decoration">
+
+                <div class="santa-dashboard">
+                    <img
+                        src="assets/gifts.png"
+                        alt="Santa Claus carrying Christmas gifts"
+                        class="dashboard-santa">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACCESS -->
+        <section>
+
+            <div class="section-heading">
+
+                <h2>Your Christmas essentials.</h2>
+
+                <p>Everything you need, all in one place.</p>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+                <!-- CREATE GROUP -->
+                <article class="dashboard-card">
+
+                    <div class="card-top">
+
+                        <div class="card-icon">🎁</div>
+
+                        <span class="card-number">01 / START</span>
+
+                    </div>
+
+                    <h3>Create a Group</h3>
+
+                    <p>
+                        Start a Secret Santa exchange, set your
+                        budget and bring your friends together.
+                    </p>
+
+                    <a href="create-group.html" class="card-link">
+                        Create Group <span>→</span>
+                    </a>
+
+                </article>
+
+
+                <!-- MY GROUPS -->
+                <article class="dashboard-card">
+
+                    <div class="card-top">
+
+                        <div class="card-icon">👥</div>
+
+                        <span class="card-number">02 / CONNECT</span>
+
+                    </div>
+
+                    <h3>My Groups</h3>
+
+                    <p>
+                        Keep track of your Christmas exchanges
+                        and the people participating in them.
+                    </p>
+
+                    <div id="groupList">
+                        <p class="loading-state">
+                            Loading your groups...
+                        </p>
+                    </div>
+
+                    <a href="my-groups.html" class="card-link">
+                        View Groups <span>→</span>
+                    </a>
+
+                </article>
+
+
+                <!-- WISHLIST -->
+                <article class="dashboard-card">
+
+                    <div class="card-top">
+
+                        <div class="card-icon">✨</div>
+
+                        <span class="card-number">03 / WISH</span>
+
+                    </div>
+
+                    <h3>My Wishlist</h3>
+
+                    <p>
+                        Save your favourite gift ideas and give
+                        your Secret Santa a little inspiration.
+                    </p>
+
+                    <a href="my-groups.html" class="card-link">
+                        Manage Wishlist <span>→</span>
+                    </a>
+
+                </article>
+
+
+                <!-- ASSIGNMENT -->
+                <article class="dashboard-card">
+
+                    <div class="card-top">
+
+                        <div class="card-icon">🧑‍🎄</div>
+
+                        <span class="card-number">04 / SURPRISE</span>
+
+                    </div>
+
+                    <h3>My Assignment</h3>
+
+                    <p>
+                        Discover who you're gifting once your
+                        group's Secret Santa draw is complete.
+                    </p>
+
+                    <a href="my-groups.html" class="card-link">
+                        View Assignment <span>→</span>
+                    </a>
+
+                </article>
+
+            </div>
+
+
+            <!-- JOIN AN EXCHANGE -->
+            <section class="join-exchange-section">
+
+                <div class="join-exchange-content">
+
+                    <span class="join-exchange-icon">🎁</span>
+
+                    <h2>Have an Invitation?</h2>
+
+                    <p>
+                        Got a Secret Santa invitation code?
+                        Enter it below to join your friends' exchange.
+                    </p>
+
+                    <form id="joinGroupForm">
+
+                        <input
+                            type="text"
+                            id="inviteCode"
+                            placeholder="Enter your invitation code"
+                            autocomplete="off"
+                            maxlength="12"
+                            required
+                        >
+
+                        <button type="submit">
+                            Join Exchange →
+                        </button>
+
+                    </form>
+
+                    <p
+                        id="joinGroupMessage"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- BOTTOM MESSAGE -->
+        <div class="bottom-note">
+
+            <p>
+                <strong>A little reminder:</strong>
+                The best gifts aren't always the biggest.
+                They're the ones that make someone feel remembered.
+            </p>
+
+            <span class="bottom-sparkle">✦</span>
+
+        </div>
+
+        <p id="auth-message"></p>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        Made with love, a little mystery, and Christmas magic. ✦
+    </footer>
+
+
+    <!-- COGNITO AUTHENTICATION -->
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/app.js"></script>
+
+</body>
+</html>

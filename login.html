@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#092B2D">
+
+    <title>Login | Secret Santa</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-page">
+
+    <div class="snow-layer" aria-hidden="true"></div>
+
+    <main class="auth-layout">
+
+        <section class="auth-story">
+
+            <a href="index.html" class="logo auth-logo">
+                Secret Santa
+            </a>
+
+            <div class="auth-story-content">
+
+                <p class="eyebrow">A TRADITION WORTH KEEPING</p>
+
+                <h1>
+                    Some surprises<br>
+                    are worth<br>
+                    <span>waiting for.</span>
+                </h1>
+
+                <p>
+                    Because the best part of Christmas is making
+                    someone feel special.
+                </p>
+
+            </div>
+
+            <div class="auth-story-bottom">
+                <span>✦</span> A little magic goes a long way.
+            </div>
+
+        </section>
+
+        <section class="auth-form-side">
+
+            <div class="auth-card">
+
+                <a href="index.html" class="back-link">
+                    ← Back to home
+                </a>
+
+                <p class="eyebrow">WELCOME BACK</p>
+
+                <h2>Good to see you.</h2>
+
+                <p class="muted">
+                    Sign in to continue your Christmas exchange.
+                </p>
+
+                <form id="login-form">
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Email Address"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button type="submit" class="btn full-btn">
+                        Login
+                    </button>
+
+                </form>
+
+                <p id="auth-message" aria-live="polite"></p>
+
+                <p class="auth-switch">
+                    New to Secret Santa?
+                    <a href="register.html">Create an account</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/app.js"></script>
+
+</body>
+</html>

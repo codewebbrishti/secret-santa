@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#092B2D">
+
+    <title>Create Exchange | Secret Santa</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="create-group-page">
+
+    <nav class="navbar dashboard-nav">
+
+        <a href="index.html" class="logo">
+            Secret Santa<span></span>
+        </a>
+
+        <div class="dashboard-nav-right">
+
+            <a href="dashboard.html" class="active-nav">
+                Dashboard
+            </a>
+
+            <button class="profile-button"  id="logout-button" type="button">
+                Sign out ↗
+            </button>
+
+        </div>
+
+    </nav>
+
+
+    <main class="create-layout">
+
+        <!-- Left Introduction Panel -->
+        <aside class="create-intro">
+
+            <p class="eyebrow">A NEW CHRISTMAS TRADITION</p>
+
+            <h1>
+                Gather your<br>
+                people.<br>
+                <span>Spread some joy.</span>
+            </h1>
+
+            <p class="create-intro-text">
+                Different places, different wishlists,
+                one lovely Christmas tradition.
+                Let's get your exchange started.
+            </p>
+
+            <div class="create-decoration">
+                <span>✦</span>
+                <div>
+                    <p>THE PERFECT EXCHANGE</p>
+                    <small>Thoughtful gifts. Meaningful moments.</small>
+                </div>
+            </div>
+
+            <div class="create-bottom-note">
+                YOUR GROUP. YOUR RULES. YOUR CHRISTMAS.
+            </div>
+
+        </aside>
+
+
+        <!-- Form Panel -->
+        <section class="create-form-section">
+
+            <div class="create-form-card">
+
+                <a href="dashboard.html" class="back-link">
+                    ← Back to dashboard
+                </a>
+
+                <p class="eyebrow">STEP 01 / GROUP DETAILS</p>
+
+                <h2>Let's make it official.</h2>
+
+                <p class="create-form-description">
+                    Start with the basics. You can invite
+                    your friends once your group is ready.
+                </p>
+
+
+                <form id="groupForm">
+
+                    <div class="form-field">
+
+                        <label for="groupName">
+                            Group name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="groupName"
+                            placeholder="e.g. Christmas with Friends"
+                            maxlength="50"
+                            required
+                        >
+
+                        <small>Give your exchange a name everyone will recognise.</small>
+
+                    </div>
+
+
+                    <div class="form-field">
+
+                        <label>Gift budget</label>
+
+                        <div class="budget-input">
+
+                            <select id="currency" aria-label="Currency">
+
+                                <option value="INR">₹ INR</option>
+                                <option value="USD">$ USD</option>
+                                <option value="EUR">€ EUR</option>
+                                <option value="GBP">£ GBP</option>
+
+                            </select>
+
+                            <input
+                                type="number"
+                                id="budget"
+                                placeholder="Enter amount"
+                                min="1"
+                                max="1000000"
+                                required
+                            >
+
+                        </div>
+
+                        <small>Set a comfortable spending limit for everyone.</small>
+
+                    </div>
+
+
+                    <div class="form-field">
+
+                        <label for="exchangeDate">
+                            Gift exchange date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="exchangeDate"
+                            required
+                        >
+
+                        <small>When should everyone exchange their gifts?</small>
+
+                    </div>
+
+
+                    <div class="form-field">
+
+                        <label for="groupLocation">
+                            Group location <span>(Optional)</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="groupLocation"
+                            placeholder="e.g. Kolkata, India"
+                            maxlength="100"
+                        >
+
+                        <small>Useful when friends are spread across different cities.</small>
+
+                    </div>
+
+
+                    <div class="privacy-note">
+
+                        <span>✦</span>
+
+                        <p>
+                            Your exchange details are only for
+                            your group. Wishlist and assignment
+                            privacy will be managed separately.
+                        </p>
+
+                    </div>
+
+
+                    <button type="submit" class="btn full-btn">
+                        Create my exchange <span>→</span>
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/app.js"></script>
+
+</body>
+</html>

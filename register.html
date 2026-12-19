@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#092B2D">
+
+    <title>Create Account | Secret Santa</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-page">
+
+    <div class="snow-layer" aria-hidden="true"></div>
+
+    <main class="auth-layout">
+
+        <section class="auth-story">
+
+            <a href="index.html" class="logo auth-logo">
+                Secret Santa
+            </a>
+
+            <div class="auth-story-content">
+
+                <p class="eyebrow">A LITTLE CHRISTMAS MAGIC</p>
+
+                <h1>
+                    Make someone's<br>
+                    Christmas<br>
+                    <span>special.</span>
+                </h1>
+
+                <p>
+                    Every thoughtful gift begins with a little effort.
+                    Join your favourite people and make this Christmas
+                    one to remember.
+                </p>
+
+            </div>
+
+            <div class="auth-story-bottom">
+                <span>✦</span> The joy is in the giving.
+            </div>
+
+        </section>
+
+        <section class="auth-form-side">
+
+            <div class="auth-card">
+
+                <a href="index.html" class="back-link">
+                    ← Back to home
+                </a>
+
+                <p class="eyebrow">JOIN THE CELEBRATION</p>
+
+                <h2>Create your account.</h2>
+
+                <p class="muted">
+                    Let's get your Christmas exchange started.
+                </p>
+
+                <!-- REGISTRATION FORM -->
+                <form id="register-form">
+
+                    <input
+                        type="text"
+                        id="name"
+                        placeholder="Full Name"
+                        autocomplete="name"
+                        required
+                    >
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Email Address"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Create Password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button type="submit" class="btn full-btn">
+                        Create account
+                    </button>
+
+                </form>
+
+                <!-- STATUS MESSAGE -->
+                <p id="auth-message" aria-live="polite"></p>
+
+                <!-- EMAIL VERIFICATION -->
+                <div id="verification-section" hidden>
+
+                    <p class="eyebrow">ONE LAST STEP</p>
+
+                    <h3>Verify your email.</h3>
+
+                    <p class="muted">
+                        Enter the verification code sent to your email address.
+                    </p>
+
+                    <input
+                        type="text"
+                        id="verification-code"
+                        placeholder="Verification Code"
+                        autocomplete="one-time-code"
+                    >
+
+                    <button
+                        type="button"
+                        id="verify-button"
+                        class="btn full-btn"
+                    >
+                        Verify email
+                    </button>
+
+                </div>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <a href="login.html">Log in</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="js/auth.js"></script>
+
+</body>
+</html>

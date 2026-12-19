@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Exchange Workspace | Secret Santa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* PARTICIPANTS SECTION */
+
+        .participants-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 38px;
+            height: 38px;
+            padding: 0 12px;
+            border-radius: 50px;
+            background: #e9dfc9;
+            color: #244632;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .participants-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .participant-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 15px 17px;
+            border: 1px solid #e6dfd0;
+            border-radius: 12px;
+            background: #faf8f1;
+        }
+
+        .participant-avatar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #244632;
+            color: #fff8e9;
+            font-family: "Playfair Display", serif;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .participant-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .participant-name {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+            color: #244632;
+            overflow-wrap: anywhere;
+        }
+
+        .participant-role {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 4px 9px;
+            border-radius: 20px;
+            background: #eee6d4;
+            color: #735b32;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .participants-empty {
+            padding: 20px;
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .participants-refresh {
+            margin-top: 18px;
+        }
+
+        /* WISHLIST COMPLETION */
+
+        .wishlist-progress-panel {
+            margin-top: 24px;
+            padding: 20px;
+            border: 1px solid #e6dfd0;
+            border-radius: 14px;
+            background: #faf8f1;
+        }
+
+        .wishlist-progress-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .wishlist-progress-heading strong {
+            color: #244632;
+            font-size: 14px;
+        }
+
+        .wishlist-progress-percentage {
+            color: #735b32;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .wishlist-progress-track {
+            width: 100%;
+            height: 10px;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #e9dfc9;
+        }
+
+        .wishlist-progress-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: 20px;
+            background: #244632;
+            transition: width 0.35s ease;
+        }
+
+        .wishlist-progress-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 13px;
+            font-size: 12px;
+            color: #735b32;
+            font-weight: 600;
+        }
+
+        .wishlist-progress-note {
+            margin-top: 12px;
+            color: #777;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* PARTICIPANT WISHLIST STATUS */
+
+        .participant-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+            padding: 7px 10px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .participant-status.completed {
+            background: #e1eddf;
+            color: #285a35;
+        }
+
+        .participant-status.pending {
+            background: #f5ead2;
+            color: #8a6424;
+        }
+
+        /* DRAW READINESS */
+
+        .organizer-notice {
+            margin-top: 24px;
+        }
+
+        #drawReadinessTitle {
+            display: block;
+        }
+
+        #drawParticipantCount {
+            font-weight: 700;
+        }
+
+        #drawButton:disabled {
+            cursor: not-allowed;
+            opacity: 0.55;
+        }
+
+        @media (max-width: 480px) {
+
+            .participant-item {
+                padding: 12px;
+                gap: 9px;
+            }
+
+            .participant-avatar {
+                width: 38px;
+                height: 38px;
+            }
+
+            .participant-status {
+                padding: 6px 8px;
+                font-size: 10px;
+            }
+
+            .wishlist-progress-panel {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="workspace-container" id="workspace-page">
+
+        <!-- NAVIGATION -->
+
+        <nav class="workspace-nav">
+
+            <a href="dashboard.html" class="workspace-back">
+                ← Dashboard
+            </a>
+
+            <button id="logout-button" class="workspace-logout">
+                Sign out ↗
+            </button>
+
+        </nav>
+
+        <!-- GROUP HEADER -->
+
+        <header class="workspace-header">
+
+            <p class="workspace-eyebrow">
+                YOUR CHRISTMAS EXCHANGE
+            </p>
+
+            <h1 id="groupName">
+                Loading exchange...
+            </h1>
+
+            <p id="workspaceMessage">
+                Preparing your Christmas magic.
+            </p>
+
+            <span id="groupStatus" class="workspace-status">
+                LOADING
+            </span>
+
+        </header>
+
+        <!-- GROUP DETAILS -->
+
+        <section class="workspace-stats">
+
+            <article class="workspace-stat">
+                <span>Gift budget</span>
+                <strong id="groupBudget">—</strong>
+            </article>
+
+            <article class="workspace-stat">
+                <span>Exchange date</span>
+                <strong id="groupDate">—</strong>
+            </article>
+
+            <article class="workspace-stat">
+                <span>Your role</span>
+                <strong id="groupRole">—</strong>
+            </article>
+
+        </section>
+
+        <!-- PARTICIPANTS SECTION -->
+
+        <section class="workspace-card" id="participantsSection">
+
+            <div class="workspace-card-heading">
+
+                <div>
+                    <p class="workspace-eyebrow">YOUR CHRISTMAS CREW</p>
+                    <h2>Participants</h2>
+                </div>
+
+                <span id="participantsCount" class="participants-count">
+                    —
+                </span>
+
+            </div>
+
+            <p class="workspace-description">
+                Everyone joining this Christmas exchange is listed here.
+            </p>
+
+            <!-- WISHLIST COMPLETION PROGRESS -->
+
+            <div class="wishlist-progress-panel">
+
+                <div class="wishlist-progress-heading">
+
+                    <strong>Wishlist Completion</strong>
+
+                    <span
+                        id="wishlistProgressPercentage"
+                        class="wishlist-progress-percentage"
+                    >
+                        0%
+                    </span>
+
+                </div>
+
+                <div
+                    class="wishlist-progress-track"
+                    role="progressbar"
+                    aria-label="Wishlist completion"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                    id="wishlistProgressBar"
+                >
+
+                    <div
+                        id="wishlistProgressFill"
+                        class="wishlist-progress-fill"
+                    ></div>
+
+                </div>
+
+                <div class="wishlist-progress-stats">
+
+                    <span id="wishlistCompletedCount">
+                        0 submitted
+                    </span>
+
+                    <span id="wishlistPendingCount">
+                        0 pending
+                    </span>
+
+                </div>
+
+                <p
+                    id="wishlistProgressMessage"
+                    class="wishlist-progress-note"
+                >
+                    Waiting for participants to submit their wishlists.
+                </p>
+
+            </div>
+
+            <!-- PARTICIPANT LIST -->
+
+            <div
+                id="participantsList"
+                class="participants-list"
+                aria-live="polite"
+            >
+
+                <p class="participants-empty">
+                    Loading participants...
+                </p>
+
+            </div>
+
+            <p
+                id="participantsMessage"
+                class="workspace-feedback"
+                aria-live="polite"
+            ></p>
+
+            <button
+                id="refreshParticipantsButton"
+                class="workspace-button participants-refresh"
+                type="button"
+            >
+                Refresh Participants
+            </button>
+
+        </section>
+
+        <!-- ERROR MESSAGE -->
+
+        <div id="workspaceError" class="workspace-error" hidden></div>
+
+        <!-- WISHLIST SECTION -->
+
+        <section class="workspace-card">
+
+            <div class="workspace-card-heading">
+
+                <div>
+                    <p class="workspace-eyebrow">MAKE A WISH</p>
+                    <h2>Your Wishlist</h2>
+                </div>
+
+                <span class="workspace-icon">🎁</span>
+
+            </div>
+
+            <p class="workspace-description">
+                Add up to 20 gift ideas to help your Secret Santa
+                choose something you'll love.
+            </p>
+
+            <textarea
+                id="wishlistInput"
+                class="workspace-textarea"
+                rows="6"
+                maxlength="4000"
+                placeholder="Enter one gift idea per line...&#10;&#10;Example:&#10;A good novel&#10;Coffee mug&#10;Art supplies"
+            ></textarea>
+
+            <div class="workspace-input-footer">
+
+                <span id="wishlistCount">
+                    0 / 20 gifts
+                </span>
+
+                <button id="saveWishlistButton" class="workspace-button">
+                    Save Wishlist
+                </button>
+
+            </div>
+
+            <p id="wishlistMessage" class="workspace-feedback"></p>
+
+        </section>
+
+        <!-- ORGANIZER CONTROLS -->
+
+        <section id="organizerSection" class="workspace-card" hidden>
+
+            <div class="workspace-card-heading">
+
+                <div>
+                    <p class="workspace-eyebrow">HOST CONTROLS</p>
+                    <h2>Organizer Dashboard</h2>
+                </div>
+
+                <span class="workspace-icon">👑</span>
+
+            </div>
+
+            <p class="workspace-description">
+                You're hosting this exchange. Once everyone has joined
+                and submitted their wishlist, you can conduct the draw.
+            </p>
+
+            <!-- INVITATION CODE -->
+
+            <div class="invite-panel">
+
+                <div class="invite-panel-heading">
+
+                    <h3>Invite Your Friends 🎄</h3>
+
+                    <p>
+                        Share this unique invitation code with your friends
+                        so they can join your Christmas exchange.
+                    </p>
+
+                </div>
+
+                <button
+                    id="getInviteButton"
+                    class="workspace-button"
+                    type="button"
+                >
+                    Generate Invitation Code
+                </button>
+
+                <div id="inviteCodeContainer" hidden>
+
+                    <p class="invite-label" style="font-style: italic">
+                        Your Invitation Code
+                    </p>
+
+                    <div class="invite-code-display">
+
+                        <strong id="inviteCode">
+                            --------
+                        </strong>
+
+                        <button
+                            id="copyInviteButton"
+                            type="button"
+                        >
+                            Copy Code
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p id="inviteMessage" class="workspace-feedback"></p>
+
+            </div>
+
+            <!-- DRAW READINESS NOTICE -->
+
+            <div class="organizer-notice">
+
+                <strong id="drawReadinessTitle">
+                    Checking draw readiness...
+                </strong>
+
+                <p id="drawReadinessMessage">
+                    Checking participants and wishlist submissions.
+                </p>
+
+                <p id="drawParticipantCount">
+                    Participants: —
+                </p>
+
+            </div>
+
+            <!-- DRAW BUTTON -->
+
+            <button
+                id="drawButton"
+                class="workspace-button workspace-draw-button"
+                type="button"
+                disabled
+            >
+                Checking Readiness...
+            </button>
+
+            <p id="drawMessage" class="workspace-feedback"></p>
+
+        </section>
+
+        <!-- ASSIGNMENT SECTION -->
+
+        <section id="assignmentSection" class="workspace-card" hidden>
+
+            <div class="workspace-card-heading">
+
+                <div>
+                    <p class="workspace-eyebrow">THE BIG REVEAL</p>
+                    <h2>Your Secret Santa Assignment</h2>
+                </div>
+
+                <span class="workspace-icon">🎄</span>
+
+            </div>
+
+            <p class="workspace-description">
+                Your assigned person is waiting to be discovered.
+            </p>
+
+            <button
+                id="revealButton"
+                class="workspace-button"
+                type="button"
+            >
+                Reveal My Assignment
+            </button>
+
+            <div
+                id="assignmentResult"
+                class="assignment-result"
+                hidden
+            >
+
+                <p>YOU ARE THE SECRET SANTA FOR</p>
+
+                <h3 id="recipientName">
+                    Someone special
+                </h3>
+
+                <span id="recipientEmail"></span>
+
+            </div>
+
+            <p id="assignmentMessage" class="workspace-feedback"></p>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer class="workspace-footer">
+
+            Made with a little Christmas magic. ✨
+
+            <br>
+
+            Secret Santa
+
+        </footer>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/group.js"></script>
+
+</body>
+
+</html>
