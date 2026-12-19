@@ -108,39 +108,45 @@ async function loadDashboard() {
         const result = await apiRequest("/groups/mine");
         const groups = result.groups || [];
 
+        // Dashboard displays only groups whose draw is not completed.
+        // All groups remain available on the My Groups page.
+        const activeGroups = groups.filter(
+            group => String(group.status || "").toUpperCase() !== "DRAWN"
+        );
+
         const totalElement = document.getElementById("totalGroups");
         const hostedElement = document.getElementById("hostedGroups");
 
         if (totalElement) {
-            totalElement.textContent = groups.length;
+            totalElement.textContent = activeGroups.length;
         }
 
         if (hostedElement) {
-            hostedElement.textContent = groups.filter(
+            hostedElement.textContent = activeGroups.filter(
                 group => group.role === "ORGANIZER"
             ).length;
         }
 
         if (message) {
-            message.textContent = groups.length
+            message.textContent = activeGroups.length
                 ? "Your Christmas exchanges are waiting. ✨"
-                : "No exchanges yet. Create your first one! 🎁";
+                : "No active exchanges yet. Create your first one! 🎁";
         }
 
         if (!groupList) return;
 
-        if (groups.length === 0) {
+        if (activeGroups.length === 0) {
             groupList.innerHTML = `
                 <div class="empty-state">
                     <span class="empty-icon">🎄</span>
-                    <p>No exchanges yet.</p>
-                    <span>Create your first Christmas exchange!</span>
+                    <p>No active exchanges yet.</p>
+                    <span>Your completed exchanges are available in My Groups.</span>
                 </div>
             `;
             return;
         }
 
-        groupList.innerHTML = groups.map(group => `
+        groupList.innerHTML = activeGroups.map(group => `
             <a
                 class="group-item"
                 href="group.html?id=${encodeURIComponent(group.groupId)}"
