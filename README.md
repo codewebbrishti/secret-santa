@@ -17,7 +17,7 @@ Create groups, invite friends, manage wishlists, track participation, and conduc
 **YouTube Video Link:** 
 https://youtu.be/oZCeyTmQiCA?si=E3YP4wugTgJFQF48
 
-**Website Link:** https://codewebbrishti.github.jo/secret-santa/
+**Website Link:** https://codewebbrishti.github.io/secret-santa/
 ---
 
 ## Features
